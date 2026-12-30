@@ -51,11 +51,34 @@ Test accuracy on 5,212 verses. Gains are given as absolute percentage points
 The hierarchical bootstrap 95% interval of the gain is 5.3–8.3 pp. Best
 checkpoints fell between epochs 22 and 29. Per-seed values are in
 `models_30epochs_makron/seed_*/comparison.json`, the aggregate in
-`models_30epochs_makron/aggregate_summary.json`. The classifier weights
-of both experiments (`best_model/model.safetensors`, 318 MB each) are on the
+`models_30epochs_makron/aggregate_summary.json`.
+
+## Classifier weights
+
+The classifier weights of both experiments (`best_model/model.safetensors`,
+12 files of 329 MB, 3.9 GB in total) are not in this repository. They are on the
 Hugging Face Hub at [Urdatorn/Makron-scan](https://huggingface.co/Urdatorn/Makron-scan),
-which mirrors this repository; the Makron-rerun weights are not on GitHub,
-since its Git LFS budget is used up.
+under the same paths as here. To download them into place, run this from the
+root of the repository:
+
+```bash
+pip install -U huggingface_hub
+
+# Makron-seed1 experiment (used in the paper)
+hf download Urdatorn/Makron-scan --local-dir . \
+  --include "models_30epochs_makron/*/best_model/model.safetensors"
+
+# Earlier experiment (oga-macronizer-char)
+hf download Urdatorn/Makron-scan --local-dir . \
+  --include "models_30epochs/*/best_model/model.safetensors"
+```
+
+For a single model, give its path instead:
+
+```bash
+hf download Urdatorn/Makron-scan --local-dir . \
+  models_30epochs_makron/seed_13/macronized/best_model/model.safetensors
+```
 
 ## Training
 
