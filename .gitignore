@@ -6,10 +6,11 @@ __pycache__/
 # Earlier exploratory/smoke runs are not part of the published experiment.
 models_10epochs/
 
-# Training checkpoints are large and resumable local artifacts. Keep only the
-# explicitly committed best models from the 30-epoch multiseed experiment.
+# Training checkpoints are large and resumable local artifacts.
 checkpoint-*/
 **/checkpoint-*/
 
 .venv
+# Classifier weights are on the Hugging Face Hub (Urdatorn/Makron-scan), see README.
+models_30epochs/**/best_model/model.safetensors
 models_30epochs_makron/**/best_model/model.safetensors
